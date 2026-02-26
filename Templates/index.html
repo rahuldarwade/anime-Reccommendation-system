@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Recommender</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            max-inline-size: 400px;
+            margin: 0 auto 20px auto;
+            position: relative;
+        }
+
+        input[type="text"] {
+            inline-size: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button {
+            margin-block-start: 10px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #suggestions {
+            border: 1px solid #ccc;
+            max-block-size: 150px;
+            overflow-y: auto;
+            position: absolute;
+            background: #fff;
+            inline-size: 100%;
+            z-index: 1000;
+            border-radius: 5px;
+        }
+
+        .suggestion-item {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .suggestion-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .recommendations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .anime-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 15px;
+            inline-size: 200px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+
+        .anime-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: #007bff;
+        }
+
+        .anime-card p {
+            margin: 5px 0;
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Anime Recommender</h1>
+
+    <form method="POST">
+        <input type="text" id="anime_input" name="anime_name" placeholder="Type an anime..." autocomplete="off" required>
+        <div id="suggestions"></div>
+        <button type="submit">Recommend</button>
+    </form>
+
+    {% if recommendations %}
+        <h2 style="text-align:center;">Top Recommendations</h2>
+        <div class="recommendations">
+            {% for anime in recommendations %}
+            <div class="anime-card">
+                <h3>{{ anime.name }}</h3>
+                <p><strong>Genre:</strong> {{ anime.genre }}</p>
+                <p><strong>Rating:</strong> {{ anime.rating }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <script>
+        const input = document.getElementById('anime_input');
+        const suggestionsBox = document.getElementById('suggestions');
+
+        input.addEventListener('input', async () => {
+            const query = input.value;
+            if (!query) {
+                suggestionsBox.innerHTML = '';
+                return;
+            }
+            const res = await fetch(`/autocomplete?q=${query}`);
+            const data = await res.json();
+            suggestionsBox.innerHTML = '';
+            data.forEach(name => {
+                const div = document.createElement('div');
+                div.textContent = name;
+                div.classList.add('suggestion-item');
+                div.addEventListener('click', () => {
+                    input.value = name;
+                    suggestionsBox.innerHTML = '';
+                });
+                suggestionsBox.appendChild(div);
+            });
+        });
+    </script>
+</body>
+</html>
