@@ -41,3 +41,65 @@ This project demonstrates real-world machine learning challenges such as data cl
 ---
 
 ## 📂 Project Structure
+Anime_recommender/
+│
+├── app.py # Flask application
+├── model.py # Recommendation logic
+├── templates/
+│ └── index.html # Frontend UI
+├── static/ # (Optional) CSS / JS
+├── requirements.txt
+└── README.md
+
+
+---
+
+## 📊 Dataset
+
+- **Anime Recommendation Database**
+- ~69,000 users
+- ~9,000 anime
+- Millions of ratings
+
+> Dataset files are not included due to size.  
+> You can download them from Kaggle and place them in the project root as:
+> - `anime.csv`
+> - `rating.csv`
+
+---
+
+## ▶️ How to Run Locally
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/anime-recommendation-system.git
+cd anime-recommendation-system
+2️⃣ Create and activate virtual environment
+python -m venv venv
+venv\Scripts\activate   # Windows
+3️⃣ Install dependencies
+pip install -r requirements.txt
+4️⃣ Add dataset files
+
+Place:
+
+anime.csv
+
+rating.csv
+
+in the project root directory.
+
+5️⃣ Run the application
+python app.py
+
+Open browser and visit:
+
+http://127.0.0.1:5000/
+🧪 Example Use Case
+
+Type "Naruto"
+
+Autocomplete suggests titles
+
+Submit → system recommends similar anime based on user behavior
